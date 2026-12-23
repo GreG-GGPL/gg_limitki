@@ -18,4 +18,4 @@ ensure gg_limitki
 - Ułatwienie administracji segregacji limitek
 
 ## Licencja
-- Licencja: Apache 2.0
+- Licencja: [LOUK500](https://github.com/GreG-GGPL/gg_limitki/blob/main/LICENSE.md)
