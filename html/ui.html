@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limitki</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome do nowoczesnych ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app" class="hidden">
+        <div class="modal">
+            
+            <!-- Nawigacja / Sidebar -->
+            <aside class="sidebar">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <img src="https://cdn.discordapp.com/icons/1518627286025240798/32cf8d0015dd5f84345d21dab87883b8.webp?size=1024" alt="Logo" style="max-width: 100%; height: auto; display: block;">
+                    </div>
+                    <div class="brand-text">
+                        <h2>GGPL.<span>DEV</span></h2>
+                        <p>LIMITOWANE POJAZDY</p>
+                    </div>
+                </div>
+
+                <nav class="nav-menu">
+                    <button class="nav-item active" id="tab-my-vehicles-btn">
+                        <i class="fa-solid fa-car"></i>
+                        <span>Twoje Auta</span>
+                    </button>
+                    <button class="nav-item hidden" id="tab-admin-btn">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Zarządzanie</span>
+                    </button>
+                </nav>
+
+                <div class="user-badge">
+                    <span class="badge-title">Twoja Licencja</span>
+                    <span id="my-license" class="badge-value" style="cursor: pointer;" title="Kliknij, aby skopiować">Wczytywanie...</span>
+                </div>
+            </aside>
+
+            <!-- Zawartość Główna -->
+            <main class="main-content">
+                <div class="top-bar">
+                    <h1 id="page-title">Moje Pojazdy Limitowane</h1>
+                    <div class="top-bar-actions">
+                        <span class="panel-credit">by greg_ggpl</span>
+                        <button id="close-btn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+
+                <!-- Zakładka 1: Twoje Auta -->
+                <div id="view-my-vehicles" class="view-content">
+                    <div class="vehicles-grid" id="my-vehicles-list">
+                        <!-- Karty aut generowane dynamicznie w JS -->
+                    </div>
+                </div>
+
+                <!-- Zakładka 2: Panel Admina -->
+                <div id="view-admin" class="view-content hidden">
+                    <div class="admin-grid">
+                        
+                        <!-- Panel dodawania auta -->
+                        <div class="admin-card">
+                            <div class="card-title">
+                                <i class="fa-solid fa-plus"></i>
+                                <h3>Rejestruj nowy model</h3>
+                            </div>
+                            <div class="form-group">
+                                <label>Nazwa modelu (Respname)</label>
+                                <input type="text" id="admin-vehicle-input" placeholder="np. adder, t20, osiris">
+                            </div>
+                            <button id="admin-add-vehicle-btn" class="btn btn-primary">
+                                <i class="fa-solid fa-square-plus"></i> Dodaj Model
+                            </button>
+                        </div>
+
+                        <!-- Panel przypisywania licencji -->
+                        <div class="admin-card">
+                            <div class="card-title">
+                                <i class="fa-solid fa-key"></i>
+                                <h3>Przypisz licencję</h3>
+                            </div>
+                            <div class="form-group">
+                                <label>Wybierz Pojazd</label>
+                                <select id="admin-vehicle-select"></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Licencja FiveM</label>
+                                <input type="text" id="admin-license-input" placeholder="fivem:110000100000000">
+                            </div>
+                            <button id="admin-add-license-btn" class="btn btn-primary">
+                                <i class="fa-solid fa-user-plus"></i> Nadaj Dostęp
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- Lista wszystkich pojazdów w systemie -->
+                    <div class="admin-card full-width">
+                        <div class="card-title">
+                            <i class="fa-solid fa-list-check"></i>
+                            <h3>Lista aktywnych limitek</h3>
+                        </div>
+                        <div id="all-vehicles-list" class="all-vehicles-container">
+                            <!-- Renderowane w JS -->
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
